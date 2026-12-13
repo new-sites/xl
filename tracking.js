@@ -10,6 +10,8 @@ const empty = document.getElementById("tracking-empty");
 const miss = document.getElementById("tracking-miss");
 const sampleButton = document.getElementById("sample-button");
 const submitButton = form.querySelector('button[type="submit"]');
+const routeStops = document.getElementById("route-stops");
+const routeScrollbar = document.getElementById("route-scrollbar");
 
 let lookupPending = false;
 
@@ -47,6 +49,37 @@ function stopItem(stop) {
     element("span", stop.code, "stop-code"),
   );
   return item;
+}
+
+function routeOverflow() {
+  return Math.max(0, routeStops.scrollWidth - routeStops.clientWidth);
+}
+
+function syncRoutePosition() {
+  const overflow = routeOverflow();
+  routeScrollbar.value = overflow ? routeStops.scrollLeft / overflow * 100 : 0;
+}
+
+function updateRouteScrollbar() {
+  const width = routeStops.clientWidth;
+  const hasOverflow = width > 0 && routeOverflow() > 0;
+  routeScrollbar.hidden = !hasOverflow;
+  routeStops.toggleAttribute("data-custom-scrollbar", hasOverflow);
+  if (hasOverflow) {
+    const thumbWidth = width * width / routeStops.scrollWidth;
+    routeScrollbar.style.setProperty("--route-thumb-width", `${thumbWidth}px`);
+    syncRoutePosition();
+  }
+}
+
+routeStops.addEventListener("scroll", syncRoutePosition, { passive: true });
+routeScrollbar.addEventListener("input", () => {
+  routeStops.scrollLeft = routeScrollbar.valueAsNumber / 100 * routeOverflow();
+});
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(updateRouteScrollbar).observe(routeStops);
+} else {
+  window.addEventListener("resize", updateRouteScrollbar);
 }
 
 function eventItem(event, index) {
@@ -103,7 +136,7 @@ function renderShipment(shipment, displayStatus) {
 
   const stops = shipment.checkpoints ?? [];
   const events = shipment.events ?? [];
-  document.getElementById("route-stops").replaceChildren(
+  routeStops.replaceChildren(
     ...(stops.length ? stops.map(stopItem) : [element("li", "Route checkpoints will appear here when available.")]),
   );
   document.getElementById("shipment-history").replaceChildren(
@@ -112,6 +145,8 @@ function renderShipment(shipment, displayStatus) {
   const scans = events.length;
   setText("event-count", `${scans} ${scans === 1 ? "scan" : "scans"}`);
   result.hidden = false;
+  routeStops.scrollLeft = 0;
+  updateRouteScrollbar();
 }
 
 function setSearchNumber(number) {

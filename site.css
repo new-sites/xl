@@ -107,14 +107,14 @@ img { max-width: 100%; }
 .button--secondary:hover { background: var(--paper); }
 .text-link { display: inline-flex; gap: .55rem; align-items: center; color: var(--accent-ink); font-weight: 800; }
 
-:is(button, a)[aria-busy="true"] {
+:is(.button:not(.button--secondary), a.header-login, .portal-button, .lookup-controls button, .slide-actions button)[aria-busy="true"] {
   position: relative;
   color: transparent !important;
   cursor: progress;
   text-decoration-color: transparent;
 }
-:is(button, a)[aria-busy="true"] > * { opacity: 0; }
-:is(button, a)[aria-busy="true"]::after {
+:is(.button:not(.button--secondary), a.header-login, .portal-button, .lookup-controls button, .slide-actions button)[aria-busy="true"] > * { opacity: 0; }
+:is(.button:not(.button--secondary), a.header-login, .portal-button, .lookup-controls button, .slide-actions button)[aria-busy="true"]::after {
   position: absolute;
   inset: 0;
   width: 1.15em;
@@ -127,8 +127,6 @@ img { max-width: 100%; }
   content: "";
   animation: busy-spin .7s linear infinite;
 }
-:is(.site-header, .site-footer) :is(a, button)[aria-busy="true"] { --busy-color: var(--accent); }
-.site-header a.header-login[aria-busy="true"] { --busy-color: var(--accent-ink); }
 @keyframes busy-spin { to { transform: rotate(1turn); } }
 
 .site-header, .site-footer { color: #f3fbf9; background: var(--navy); }
@@ -237,14 +235,14 @@ a.header-login:hover, a.header-login[aria-current] {
   border: 0;
   background: transparent;
 }
-.slide-dots button:not([aria-busy="true"])::after {
+.slide-dots button::after {
   content: "";
   width: .45rem;
   height: .45rem;
   border-radius: 50%;
   background: #c3d4d7;
 }
-.slide-dots button[aria-pressed="true"]:not([aria-busy="true"])::after { background: var(--accent); box-shadow: 0 0 0 2px #adfad755; }
+.slide-dots button[aria-pressed="true"]::after { background: var(--accent); box-shadow: 0 0 0 2px #adfad755; }
 .slide-actions button {
   display: grid;
   place-items: center;
@@ -336,6 +334,7 @@ a.header-login:hover, a.header-login[aria-current] {
   background: radial-gradient(ellipse at 95% 0, #2c5445, var(--navy) 62%);
 }
 .cta-band .eyebrow { color: var(--accent); }
+.cta-band h2 { font-size: var(--detail-heading-size); }
 
 .page-hero {
   padding-block: clamp(3.4rem, 8vw, 7rem);

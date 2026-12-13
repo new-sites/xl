@@ -75,6 +75,7 @@
   }
 
   function showNavigationBusy(event, control) {
+    if (!control.matches(".button:not(.button--secondary), .portal-button, a.header-login, .lookup-controls button")) return;
     queueMicrotask(() => {
       if (event.defaultPrevented || control.getAttribute("aria-busy") === "true") return;
       clearNavigationBusy();

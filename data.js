@@ -234,6 +234,14 @@ function getLiveSession() {
   return null;
 }
 
+export function hasSession() {
+  try {
+    return isLiveConfigured ? Boolean(getLiveSession()) : sessionStorage.getItem(previewSessionKey) === "active";
+  } catch {
+    return false;
+  }
+}
+
 export async function findShipment(number) {
   if (isLiveConfigured) {
     const fields = { number: normalizeTrackingNumber(number) };

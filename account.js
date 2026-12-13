@@ -158,6 +158,9 @@ function renderAccount(account) {
   const featured = designated ?? actual[0];
   const previous = ordered.filter((shipment) => shipment !== featured);
   const showPrevious = account.accountType === "Old" || (!account.accountType && previous.length > 0);
+  const trackCurrent = document.getElementById("track-current-shipment");
+  if (featured?.number) trackCurrent.href = `tracking.html?number=${encodeURIComponent(featured.number)}`;
+  trackCurrent.hidden = !featured?.number;
 
   document.getElementById("account-name").textContent = account.name || "Shipment overview";
   const company = document.getElementById("account-company");

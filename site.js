@@ -10,6 +10,9 @@
     syncHeaderHeight();
     if (typeof ResizeObserver === "function") new ResizeObserver(syncHeaderHeight).observe(header);
     setupMobileMenu(header);
+    import("./data.js")
+      .then(({ hasSession, signOut }) => setupAccountNavigation(header, hasSession, signOut))
+      .catch(() => {});
 
     window.addEventListener("scroll", () => {
       const scroll = Math.max(0, window.scrollY);
@@ -22,6 +25,59 @@
       }
       previousScroll = scroll;
     }, { passive: true });
+  }
+
+  function setupAccountNavigation(header, hasSession, signOut) {
+    const bar = header.querySelector(".header-nav");
+    if (!bar) return;
+
+    const login = bar.querySelector('a.header-login[href="login.html"]');
+    const existingSignOut = bar.querySelector("#sign-out");
+    const actions = document.createElement("div");
+    actions.className = "header-actions";
+    const entry = login || document.createElement("a");
+    const signOutButton = existingSignOut || document.createElement("button");
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    entry.className = "header-login";
+
+    if (!existingSignOut) {
+      signOutButton.type = "button";
+      signOutButton.className = "header-login";
+      signOutButton.append("Sign out ", arrow.cloneNode(true));
+      signOutButton.addEventListener("click", () => {
+        signOut();
+        if (document.querySelector(".tracking-main")) {
+          location.replace("tracking.html");
+          return;
+        }
+        renderActions();
+        if (!entry.hidden) entry.focus();
+      });
+    }
+
+    actions.append(entry, signOutButton);
+    bar.append(actions);
+
+    function renderActions() {
+      const signedIn = hasSession();
+      const label = signedIn ? "Account" : "Login";
+      if (entry.dataset.label !== label) {
+        entry.href = signedIn ? "account.html" : "login.html";
+        entry.dataset.label = label;
+        entry.replaceChildren(label + " ", arrow);
+      }
+      if (signedIn && existingSignOut) entry.setAttribute("aria-current", "page");
+      else entry.removeAttribute("aria-current");
+      entry.hidden = !signedIn && !login;
+      signOutButton.hidden = !signedIn;
+      actions.hidden = entry.hidden && signOutButton.hidden;
+      header.classList.toggle("site-header--without-action", actions.hidden);
+    }
+
+    renderActions();
+    window.addEventListener("pageshow", renderActions);
   }
 
   function setupMobileMenu(header) {

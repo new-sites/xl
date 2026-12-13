@@ -157,6 +157,9 @@ img { max-width: 100%; }
 .header-meta a:hover { text-decoration: underline; }
 .header-bar { border-top: 1px solid #33444c; background: #172934; }
 .header-nav { min-height: 3.65rem; }
+.header-actions { display: flex; align-items: center; gap: .55rem; margin-inline-start: auto; }
+.header-actions button.header-login { background: transparent; color: inherit; white-space: nowrap; }
+.header-actions button.header-login:hover { color: var(--accent); }
 .header-nav nav, .footer-inner nav { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem clamp(.8rem, 3.8vw, 2.4rem); }
 .header-nav nav a, .footer-inner nav a {
   color: #d5e5e6;

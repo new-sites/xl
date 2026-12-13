@@ -107,14 +107,14 @@ img { max-width: 100%; }
 .button--secondary:hover { background: var(--paper); }
 .text-link { display: inline-flex; gap: .55rem; align-items: center; color: var(--accent-ink); font-weight: 800; }
 
-:is(.button:not(.button--secondary), a.header-login, .portal-button, .lookup-controls button, .slide-actions button)[aria-busy="true"] {
+:is(.button:not(.button--secondary), a.header-login, .portal-button, .lookup-controls button, .slide-actions button, .contact-card a.button)[aria-busy="true"] {
   position: relative;
   color: transparent !important;
   cursor: progress;
   text-decoration-color: transparent;
 }
-:is(.button:not(.button--secondary), a.header-login, .portal-button, .lookup-controls button, .slide-actions button)[aria-busy="true"] > * { opacity: 0; }
-:is(.button:not(.button--secondary), a.header-login, .portal-button, .lookup-controls button, .slide-actions button)[aria-busy="true"]::after {
+:is(.button:not(.button--secondary), a.header-login, .portal-button, .lookup-controls button, .slide-actions button, .contact-card a.button)[aria-busy="true"] > * { opacity: 0; }
+:is(.button:not(.button--secondary), a.header-login, .portal-button, .lookup-controls button, .slide-actions button, .contact-card a.button)[aria-busy="true"]::after {
   position: absolute;
   inset: 0;
   width: 1.15em;

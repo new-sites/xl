@@ -74,14 +74,14 @@
     navigationControl = null;
   }
 
-  function showNavigationBusy(event, control) {
-    if (!control.matches(".button:not(.button--secondary), .portal-button, a.header-login, .lookup-controls button")) return;
+  function showNavigationBusy(event, control, timeout = 12000) {
+    if (!control.matches(".button:not(.button--secondary), .portal-button, a.header-login, .lookup-controls button, .contact-card a.button")) return;
     queueMicrotask(() => {
       if (event.defaultPrevented || control.getAttribute("aria-busy") === "true") return;
       clearNavigationBusy();
       navigationControl = control;
       control.setAttribute("aria-busy", "true");
-      navigationTimer = setTimeout(clearNavigationBusy, 12000);
+      navigationTimer = setTimeout(clearNavigationBusy, timeout);
     });
   }
 
@@ -96,6 +96,10 @@
     if (!(link instanceof HTMLAnchorElement) || link.hasAttribute("download")) return;
 
     const destination = new URL(link.href);
+    if ((destination.protocol === "mailto:" || destination.protocol === "tel:") && link.matches(".contact-card a.button")) {
+      showNavigationBusy(event, link, 900);
+      return;
+    }
     if (!opensInThisTab(destination, link.target)) return;
     const samePage = destination.origin === location.origin
       && destination.pathname === location.pathname

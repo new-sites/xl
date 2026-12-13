@@ -58,9 +58,9 @@
           <p>Total shipments</p><strong id="metric-total">0</strong>
           <small id="metric-reference" hidden></small>
         </div>
-        <div class="portal-panel account-metric"><p>In progress</p><strong id="metric-active">0</strong></div>
-        <div class="portal-panel account-metric"><p>Delivered</p><strong id="metric-delivered">0</strong></div>
-        <div class="portal-panel account-metric"><p>Pending</p><strong id="metric-pending">0</strong></div>
+        <div class="portal-panel account-metric"><p>Live</p><strong id="metric-live">0</strong></div>
+        <div class="portal-panel account-metric"><p>Completed</p><strong id="metric-completed">0</strong></div>
+        <div class="portal-panel account-metric"><p>Blocked / Cancelled</p><strong id="metric-blocked-cancelled">0</strong></div>
       </section>
 
       <div class="account-columns">
@@ -95,10 +95,11 @@
               <div class="portal-field account-filter">
                 <label for="shipment-filter">Filter by status</label>
                 <select id="shipment-filter">
-                  <option value="Mix">All statuses</option>
-                  <option value="In transit">In transit</option>
-                  <option value="Awaiting pickup">Awaiting pickup</option>
-                  <option value="Delivered">Delivered</option>
+                  <option value="Mix">Mix (all statuses)</option>
+                  <option value="live">Live</option>
+                  <option value="completed">Completed</option>
+                  <option value="blocked">Blocked</option>
+                  <option value="cancelled">Cancelled</option>
                 </select>
               </div>
             </div>

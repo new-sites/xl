@@ -1,4 +1,4 @@
-import { getAccount, signOut } from "./data.js";
+import { getAccount, shipmentService, shipmentStatus, signOut } from "./data.js";
 
 const status = document.getElementById("account-status");
 const content = document.getElementById("account-content");
@@ -11,18 +11,8 @@ const activityList = document.getElementById("account-activity");
 const tabs = Array.from(document.querySelectorAll(".account-tabs [role='tab']"));
 const previousTab = document.getElementById("tab-previous");
 
-const historyGroups = new Map([
-  ["Mix", null],
-  ["In transit", "in-progress"],
-  ["Awaiting pickup", "pending"],
-  ["Delivered", "delivered"],
-]);
-
 function statusGroup(shipment) {
-  if (shipment.statusTone === "delivered" || shipment.statusTone === "pending") {
-    return shipment.statusTone;
-  }
-  return "in-progress";
+  return shipmentStatus(shipment.status, shipment.statusTone).tone;
 }
 
 function trackingUrl(shipment) {
@@ -41,8 +31,9 @@ function routeLabel(shipment) {
 }
 
 function updateStatusLabel(label, shipment) {
-  label.dataset.group = statusGroup(shipment);
-  label.textContent = shipment.status;
+  const displayStatus = shipmentStatus(shipment.status, shipment.statusTone);
+  label.dataset.group = displayStatus.tone;
+  label.textContent = displayStatus.label;
 }
 
 function eventLabel(event) {
@@ -80,7 +71,7 @@ tabs.forEach((tab) => {
 function renderFeatured(shipment) {
   if (!shipment) return;
 
-  document.getElementById("featured-service").textContent = shipment.service;
+  document.getElementById("featured-service").textContent = shipmentService;
   document.getElementById("featured-route").textContent = routeLabel(shipment);
   updateStatusLabel(document.getElementById("featured-status"), shipment);
   document.getElementById("featured-number").textContent = shipment.number;
@@ -95,8 +86,8 @@ function renderFeatured(shipment) {
 }
 
 function renderPrevious(shipments) {
-  const group = historyGroups.get(filter.value);
-  const matching = group ? shipments.filter((shipment) => statusGroup(shipment) === group) : shipments;
+  const group = filter.value;
+  const matching = group === "Mix" ? shipments : shipments.filter((shipment) => statusGroup(shipment) === group);
   tableBody.replaceChildren();
 
   for (const shipment of matching) {
@@ -177,9 +168,10 @@ function renderAccount(account) {
   reference.hidden = !account.accountId;
   document.getElementById("account-identity").hidden = !account.company && !account.accountId;
   document.getElementById("metric-total").textContent = shipments.length;
-  document.getElementById("metric-active").textContent = shipments.filter((shipment) => statusGroup(shipment) === "in-progress").length;
-  document.getElementById("metric-delivered").textContent = shipments.filter((shipment) => statusGroup(shipment) === "delivered").length;
-  document.getElementById("metric-pending").textContent = shipments.filter((shipment) => statusGroup(shipment) === "pending").length;
+  const groups = shipments.map(statusGroup);
+  document.getElementById("metric-live").textContent = groups.filter((group) => group === "live").length;
+  document.getElementById("metric-completed").textContent = groups.filter((group) => group === "completed").length;
+  document.getElementById("metric-blocked-cancelled").textContent = groups.filter((group) => group === "blocked" || group === "cancelled").length;
   const referenceCount = shipments.length - actual.length;
   const metricReference = document.getElementById("metric-reference");
   metricReference.hidden = referenceCount === 0;
@@ -187,7 +179,8 @@ function renderAccount(account) {
 
   previousTab.hidden = !showPrevious;
   if (showPrevious) {
-    filter.value = historyGroups.has(account.historyView) ? account.historyView : "Mix";
+    const preferredGroup = shipmentStatus(account.historyView).tone;
+    filter.value = preferredGroup === "unknown" ? "Mix" : preferredGroup;
     filter.addEventListener("change", () => renderPrevious(previous));
     renderPrevious(previous);
   }

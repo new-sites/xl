@@ -66,22 +66,45 @@
   }
 
   let navigationControl;
+  let navigationFrame;
   let navigationTimer;
 
   function clearNavigationBusy() {
+    cancelAnimationFrame(navigationFrame);
     clearTimeout(navigationTimer);
     navigationControl?.removeAttribute("aria-busy");
     navigationControl = null;
   }
 
-  function showNavigationBusy(event, control, timeout = 12000) {
+  function setNavigationBusy(control) {
+    if (control.getAttribute("aria-busy") === "true") return false;
+    clearNavigationBusy();
+    navigationControl = control;
+    control.setAttribute("aria-busy", "true");
+    return true;
+  }
+
+  function showNavigationBusy(event, control) {
     if (!control.matches(".button:not(.button--secondary), .portal-button, a.header-login, .lookup-controls button, .contact-card a.button")) return;
     queueMicrotask(() => {
-      if (event.defaultPrevented || control.getAttribute("aria-busy") === "true") return;
-      clearNavigationBusy();
-      navigationControl = control;
-      control.setAttribute("aria-busy", "true");
-      navigationTimer = setTimeout(clearNavigationBusy, timeout);
+      if (event.defaultPrevented || !setNavigationBusy(control)) return;
+      navigationTimer = setTimeout(clearNavigationBusy, 12000);
+    });
+  }
+
+  function launchContactAction(event, control, destination) {
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    if (!setNavigationBusy(control)) return;
+
+    navigationFrame = requestAnimationFrame(() => {
+      navigationTimer = setTimeout(() => {
+        try {
+          location.assign(destination.href);
+        } finally {
+          clearNavigationBusy();
+        }
+      }, 240);
     });
   }
 
@@ -97,7 +120,7 @@
 
     const destination = new URL(link.href);
     if ((destination.protocol === "mailto:" || destination.protocol === "tel:") && link.matches(".contact-card a.button")) {
-      showNavigationBusy(event, link, 900);
+      launchContactAction(event, link, destination);
       return;
     }
     if (!opensInThisTab(destination, link.target)) return;

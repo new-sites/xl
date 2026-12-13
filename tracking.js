@@ -1,4 +1,6 @@
-import { findShipment, isLiveConfigured, normalizeTrackingNumber, sampleTrackingNumber } from "./data.js";
+import {
+  findShipment, isLiveConfigured, normalizeTrackingNumber, sampleTrackingNumber, shipmentService, shipmentStatus,
+} from "./data.js";
 
 const form = document.getElementById("tracking-form");
 const input = document.getElementById("tracking-number");
@@ -56,10 +58,9 @@ function eventItem(event, index) {
     element("span", clockLabel(event)),
   );
   const copy = element("div", "", "scan-copy");
-  const location = [event.facility, event.city].filter(Boolean).join(" · ");
   copy.append(
     element("h4", event.title),
-    element("p", location, "scan-place"),
+    element("p", event.city ?? "", "scan-place"),
     element("p", event.description, "scan-description"),
   );
   if (index === 0) {
@@ -70,23 +71,23 @@ function eventItem(event, index) {
   return item;
 }
 
-function renderShipment(shipment) {
+function renderShipment(shipment, displayStatus) {
   const context = shipment.referenceHistory ? "Reference shipment" : isLiveConfigured ? "Shipment details" : "Shipment preview";
   result.querySelector(".result-heading .tracking-kicker").textContent = context;
   setText("result-title", shipment.number);
   const status = document.getElementById("shipment-status");
-  status.textContent = shipment.status;
-  status.dataset.tone = shipment.statusTone;
+  status.textContent = displayStatus.label;
+  status.dataset.tone = displayStatus.tone;
 
   const scan = [shipment.updated?.date, clockLabel(shipment.updated)].filter(Boolean).join(", ");
   const latest = [shipment.currentLocation, scan].filter(Boolean).join(" · ");
   setText("latest-scan", latest || "No update recorded yet");
-  setText("delivery-title", shipment.statusTone === "delivered" ? "Delivered" : "Delivery estimate");
+  setText("delivery-title", displayStatus.tone === "completed" ? "Delivered" : "Delivery estimate");
   setText("delivery-date", shipment.eta?.date || "Awaiting update");
   setText("delivery-window", clockLabel(shipment.eta));
 
   const facts = [
-    ["Service", shipment.service],
+    ["Service", shipmentService],
     ["Origin", shipment.origin?.city],
     ["Destination", shipment.destination?.city],
     ["Freight", [shipment.pieces, shipment.weight].filter(Boolean).join(" · ")],
@@ -153,8 +154,9 @@ async function lookup(rawNumber, updateAddress = false, trigger = submitButton) 
       miss.hidden = false;
       return;
     }
-    renderShipment(shipment);
-    report(`Showing shipment ${shipment.number}. ${shipment.status}.`);
+    const displayStatus = shipmentStatus(shipment.status, shipment.statusTone);
+    renderShipment(shipment, displayStatus);
+    report(`Showing shipment ${shipment.number}. ${displayStatus.label}.`);
     if (updateAddress) result.scrollIntoView({ block: "start" });
   } catch (error) {
     if (error.code === "INVALID_INPUT") {

@@ -316,8 +316,9 @@
   font-weight: 730;
 }
 
-.account-label[data-group="delivered"] { background: #e5f4eb; color: #22563c; }
-.account-label[data-group="pending"] { background: #fff0d3; color: #745114; }
+.account-label[data-group="live"] { background: #e8f4dc; color: #365b20; }
+.account-label[data-group="completed"] { background: #fff3cc; color: #6a4c10; }
+.account-label:is([data-group="blocked"], [data-group="cancelled"]) { background: #fce8ed; color: #8d293a; }
 
 .account-activity { display: grid; gap: 0; margin: 0; padding: 0 1.2rem; list-style: none; }
 

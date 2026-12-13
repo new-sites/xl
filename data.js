@@ -1,6 +1,7 @@
 import { webAppUrl } from "./api-config.js";
 
 export const isLiveConfigured = Boolean(webAppUrl.trim());
+export const shipmentService = "International Transport Logistics";
 export const sampleTrackingNumber = "XL 2026 4827163057";
 export const sampleCredentials = Object.freeze({ username: "preview", password: "XpressPreview26" });
 
@@ -26,9 +27,9 @@ const shipments = [
     number: sampleTrackingNumber,
     createdAt: "2026-12-10T07:25:00+11:00",
     reference: "PO-48271",
-    service: "International air freight",
-    status: "In transit",
-    statusTone: "progress",
+    service: shipmentService,
+    status: "Live",
+    statusTone: "live",
     origin: { city: "Sydney, AU", code: "SYD" },
     destination: { city: "Rotterdam, NL", code: "RTM" },
     eta: { date: "15 Dec 2026", time: "09:00–13:00", zone: "CET" },
@@ -60,9 +61,9 @@ const shipments = [
     number: "XL 2026 2183605094",
     createdAt: "2026-12-08T08:58:00+11:00",
     reference: "PO-48136",
-    service: "International air freight",
-    status: "Delivered",
-    statusTone: "delivered",
+    service: shipmentService,
+    status: "Completed",
+    statusTone: "completed",
     origin: { city: "Melbourne, AU", code: "MEL" },
     destination: { city: "Auckland, NZ", code: "AKL" },
     eta: { date: "9 Dec 2026", time: "14:30", zone: "NZDT" },
@@ -90,9 +91,9 @@ const shipments = [
     number: "XL 2026 6855110927",
     createdAt: "2026-12-11T11:05:00+10:00",
     reference: "PO-48305",
-    service: "Domestic road freight",
-    status: "Awaiting pickup",
-    statusTone: "pending",
+    service: shipmentService,
+    status: "Live",
+    statusTone: "live",
     origin: { city: "Brisbane, AU", code: "BNE" },
     destination: { city: "Cairns, AU", code: "CNS" },
     eta: { date: "16 Dec 2026", time: "10:00–16:00", zone: "AEST" },
@@ -117,9 +118,9 @@ const shipments = [
     number: "XL 2026 4300267128",
     createdAt: "2026-12-09T02:00:00Z",
     reference: "SAMPLE-PO-003",
-    service: "International air freight",
-    status: "In transit",
-    statusTone: "progress",
+    service: shipmentService,
+    status: "Live",
+    statusTone: "live",
     origin: { city: "Christchurch, NZ", code: "CHC" },
     destination: { city: "Perth, AU", code: "PER" },
     eta: { date: "14 Dec 2026", time: "15:00", zone: "AWST" },
@@ -142,6 +143,36 @@ const shipments = [
     ]
   }
 ];
+
+const shipmentStatusLabels = new Map([
+  ["live", "Live"],
+  ["completed", "Completed"],
+  ["blocked", "Blocked"],
+  ["cancelled", "Cancelled"],
+]);
+
+const legacyShipmentTones = new Map([
+  ["in transit", "live"],
+  ["in progress", "live"],
+  ["in-progress", "live"],
+  ["progress", "live"],
+  ["awaiting pickup", "live"],
+  ["pending", "live"],
+  ["delivered", "completed"],
+  ["canceled", "cancelled"],
+]);
+
+export function shipmentStatus(value, fallbackTone) {
+  const label = String(value ?? "").trim();
+  const labelKey = label.toLowerCase();
+  const toneKey = String(fallbackTone ?? "").trim().toLowerCase();
+  const canonicalTone = [labelKey, toneKey].find((key) => shipmentStatusLabels.has(key));
+  const tone = canonicalTone ?? legacyShipmentTones.get(labelKey) ?? legacyShipmentTones.get(toneKey) ?? "unknown";
+  return {
+    tone,
+    label: shipmentStatusLabels.get(tone) ?? (label || "Status unavailable"),
+  };
+}
 
 export function normalizeTrackingNumber(value) {
   return String(value ?? "").trim().toUpperCase().replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, " ");

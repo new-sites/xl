@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#111f2a">
+  <title>Page not found | XpressFleet Logistics</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+      place-items: center;
+      background: #111f2a;
+      color: #f5f8fa;
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 38rem);
+      padding: clamp(1.5rem, 6vw, 4rem);
+      border: 1px solid #ffffff36;
+      border-radius: 1.25rem;
+      background: #192b38;
+    }
+    .brand { display: flex; align-items: center; gap: .75rem; font-weight: 700; }
+    .brand-mark { display: grid; grid-template-columns: repeat(2, 8px); gap: 3px; }
+    .brand-mark span { width: 8px; height: 8px; background: #ffb82b; }
+    .brand-mark span:first-child { transform: rotate(-30deg); }
+    h1 { margin: .85rem 0 .65rem; font-size: clamp(2.2rem, 7vw, 3.75rem); line-height: 1.05; letter-spacing: -.05em; }
+    p { margin: 0 0 1.25rem; color: #d3dfe6; }
+    a {
+      display: inline-block;
+      padding: .65rem 1rem;
+      border-radius: .55rem;
+      background: #adfad7;
+      color: #111f2a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:hover { background: #c4fce4; }
+    a:focus-visible { outline: 2px solid #adfad7; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      XpressFleet Logistics
+    </div>
+    <h1>Page not found</h1>
+    <p>The address may have changed, or the page may have moved.</p>
+    <a id="home-link" href="/">Back to homepage</a>
+  </main>
+  <script>
+    // GitHub Pages project sites use a repository path before the page path.
+    const project = location.pathname.split("/")[1];
+    if (project && /^https?:$/.test(location.protocol)) {
+      const homeLink = document.getElementById("home-link");
+      const projectHome = new URL("/" + project + "/", location.origin);
+      const pageTitle = "<title>XpressFleet Logistics | Freight &amp; Supply Chain Solutions</title>";
+      const homePath = fetch(projectHome, { mode: "same-origin" })
+        .then((response) => response.ok ? response.text() : "")
+        .then((page) => page.includes(pageTitle) ? projectHome.href : "/")
+        .catch(() => "/");
+
+      homePath.then((path) => { homeLink.href = path; });
+      homeLink.addEventListener("click", async (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        location.assign(await homePath);
+      });
+    }
+  </script>
+</body>
+</html>

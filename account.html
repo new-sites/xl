@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Customer account | XpressFleet Logistics</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="account.css">
+  <script type="module" src="account.js"></script>
+  <script src="site.js" defer></script>
+</head>
+<body class="xl-portal account-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-top">
+    <a class="wordmark" href="index.html">
+      <img src="assets/logo-mark.svg" width="32" height="32" alt="">
+      <span>Xpressfleet Logistics</span>
+    </a>
+    <div class="header-meta">
+      <div><span>Office hours</span>Mon – Sat 9:00 – 18:00 · Sunday closed</div>
+      <div><span>Email us</span><a href="mailto:xpressfleetlogisticsoslo@gmail.com ">xpressfleetlogisticsoslo@gmail.com<br>Support@xpressfleetlogistics.com</a></div>
+      <div><span>Call us</span><a href="tel:+61489943538">+47 46573313</a></div>
+    </div>
+  </div>
+  <div class="header-bar">
+    <div class="wrap header-nav">
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="tracking.html">Tracking</a>
+        <a href="contact-us.html">Contact</a>
+      </nav>
+      <button class="header-login" id="sign-out" type="button" disabled>Sign out <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+</header>
+  <main id="main" tabindex="-1" class="portal-width account-layout">
+    <p id="account-status" role="status">Loading your account…</p>
+    <noscript><p>Enable JavaScript to open the customer account. <a href="login.html">Return to sign-in</a>.</p></noscript>
+    <div id="account-content" hidden>
+      <header class="account-banner">
+        <div>
+          <h1 id="account-name">Shipment overview</h1>
+          <p class="account-identity" id="account-identity" hidden>
+            <span id="account-company" hidden></span>
+            <span id="account-reference" hidden></span>
+          </p>
+        </div>
+        <a class="portal-banner-link" id="track-current-shipment" hidden>Track Current Shipment <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section class="account-metrics" aria-label="Shipment totals">
+        <div class="portal-panel account-metric">
+          <p>Total shipments</p><strong id="metric-total">0</strong>
+          <small id="metric-reference" hidden></small>
+        </div>
+        <div class="portal-panel account-metric"><p>Live</p><strong id="metric-live">0</strong></div>
+        <div class="portal-panel account-metric"><p>Completed</p><strong id="metric-completed">0</strong></div>
+        <div class="portal-panel account-metric"><p>Blocked / Cancelled</p><strong id="metric-blocked-cancelled">0</strong></div>
+      </section>
+
+      <div class="account-columns">
+        <section class="portal-panel account-panel" aria-labelledby="shipments-title">
+          <div class="account-panel-title">
+            <h2 id="shipments-title">Your shipments</h2>
+          </div>
+          <div class="account-tabs" role="tablist" aria-label="Shipment views">
+            <button type="button" role="tab" id="tab-new" aria-controls="shipments-new" aria-selected="true">New</button>
+            <button type="button" role="tab" id="tab-previous" aria-controls="shipments-previous" aria-selected="false" tabindex="-1" hidden>Previous</button>
+          </div>
+          <div class="account-featured" id="shipments-new" role="tabpanel" aria-labelledby="tab-new" tabindex="0">
+            <p class="portal-muted" id="featured-empty">There are no shipments on this account yet.</p>
+            <article id="featured-shipment" hidden>
+              <div class="featured-heading">
+                <div>
+                  <p class="featured-service portal-muted" id="featured-service"></p>
+                  <h3 id="featured-route"></h3>
+                </div>
+                <span class="account-label" id="featured-status"></span>
+              </div>
+              <dl class="featured-facts">
+                <div><dt>Tracking number</dt><dd id="featured-number"></dd></div>
+                <div><dt>Delivery</dt><dd id="featured-delivery"></dd></div>
+                <div><dt>Last update</dt><dd id="featured-update"></dd></div>
+              </dl>
+              <a class="portal-button" id="featured-link" href="tracking.html">Track this shipment <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+          <div id="shipments-previous" role="tabpanel" aria-labelledby="tab-previous" tabindex="0" hidden>
+            <div class="account-history-controls">
+              <div class="portal-field account-filter">
+                <label for="shipment-filter">Filter by status</label>
+                <select id="shipment-filter">
+                  <option value="Mix">Mix (all statuses)</option>
+                  <option value="live">Live</option>
+                  <option value="completed">Completed</option>
+                  <option value="blocked">Blocked</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div class="account-table-wrap" tabindex="0" role="region" aria-label="Previous shipments">
+              <table class="account-table">
+                <thead>
+                  <tr><th scope="col">Tracking number</th><th scope="col">Route</th><th scope="col">Status</th><th scope="col">Details</th></tr>
+                </thead>
+                <tbody id="shipments-body"></tbody>
+              </table>
+            </div>
+            <p id="shipment-empty" class="portal-muted account-empty" role="status" hidden></p>
+          </div>
+        </section>
+
+        <section class="portal-panel account-panel" aria-labelledby="activity-title">
+          <div class="account-panel-title"><h2 id="activity-title">Recent activity</h2></div>
+          <ol id="account-activity" class="account-activity"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="wordmark" href="index.html">
+      <img src="assets/logo-mark.svg" width="30" height="30" alt="">
+      <span>Xpressfleet Logistics</span>
+    </a>
+    <nav aria-label="Footer navigation">
+      <a href="services.html">Services</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="contact-us.html">Contact</a>
+    </nav>
+    <p>© XpressFleet Logistics</p>
+  </div>
+</footer>
+</body>
+</html>

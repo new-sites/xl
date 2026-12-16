@@ -134,7 +134,7 @@ function renderActivity(shipments) {
     activityList.append(item);
   }
 
-  for (const { shipment, event } of activity.slice(0, 5)) {
+  for (const { shipment, event } of activity) {
     const item = document.createElement("li");
     const title = document.createElement("strong");
     title.textContent = event.title;
@@ -189,7 +189,7 @@ function renderAccount(account) {
   }
 
   renderFeatured(featured);
-  renderActivity(actual);
+  renderActivity(ordered);
   status.hidden = true;
   content.hidden = false;
   signOutButton.disabled = false;

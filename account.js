@@ -123,6 +123,7 @@ function sortTime(value) {
 }
 
 function renderActivity(shipments) {
+  activityList.replaceChildren();
   const activity = shipments
     .map((shipment) => {
       const event = [...(shipment.events ?? [])].sort((a, b) =>
@@ -195,7 +196,7 @@ function renderAccount(account) {
   }
 
   renderFeatured(featured);
-  renderActivity(ordered);
+  renderActivity([featured, ...previous].filter(Boolean).slice(0, 5));
   status.hidden = true;
   content.hidden = false;
   signOutButton.disabled = false;

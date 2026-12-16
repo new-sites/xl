@@ -446,3 +446,8 @@ a.header-login:hover, a.header-login[aria-current] {
   .site-header { transition: none; }
   :is(button, a)[aria-busy="true"]::after { animation: none; }
 }
+
+
+.header-meta a {
+  display: block;
+}

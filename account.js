@@ -123,10 +123,16 @@ function sortTime(value) {
 }
 
 function renderActivity(shipments) {
-  const activity = shipments.flatMap((shipment) =>
-    (shipment.events ?? []).map((event) => ({ shipment, event }))
-  );
-  activity.sort((a, b) => sortTime(b.event.timestamp || b.event.date) - sortTime(a.event.timestamp || a.event.date));
+  const activity = shipments
+    .map((shipment) => {
+      const event = [...(shipment.events ?? [])].sort((a, b) =>
+        sortTime(b.timestamp || b.date) - sortTime(a.timestamp || a.date)
+      )[0];
+      return event ? { shipment, event } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => sortTime(b.event.timestamp || b.event.date) - sortTime(a.event.timestamp || a.event.date))
+    .slice(0, 5);
 
   if (!activity.length) {
     const item = document.createElement("li");

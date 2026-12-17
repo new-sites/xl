@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="account.css">
-  <script type="module" src="account.js?v=20261216-activity-cap"></script>
+  <script type="module" src="account.js?v=20261216-shipment-details"></script>
   <script src="site.js" defer></script>
 </head>
 <body class="xl-portal account-page">
@@ -21,8 +21,8 @@
     </a>
     <div class="header-meta">
       <div><span>Office hours</span>Mon – Sat 9:00 – 18:00 · Sunday closed</div>
-      <div><span>Email us</span>xpressfleetlogisticsoslo@gmail.com<br>Support@xpressfleetlogistics.com</div>
-      <div><span>Call us</span><a href="tel:+61489943538">+47 46573313</a></div>
+      <div><span>Email us</span><a href="mailto:info@xpressfleetlogistics.com">info@xpressfleetlogistics.com</a></div>
+      <div><span>Call us</span><a href="tel:+61489943538">+61 489 943 538</a></div>
     </div>
   </div>
   <div class="header-bar">
@@ -49,6 +49,7 @@
             <span id="account-company" hidden></span>
             <span id="account-reference" hidden></span>
           </p>
+          <p class="account-address" id="account-address" hidden></p>
         </div>
         <a class="portal-banner-link" id="track-current-shipment" hidden>Track Current Shipment <span aria-hidden="true">↗</span></a>
       </header>
@@ -84,7 +85,8 @@
               </div>
               <dl class="featured-facts">
                 <div><dt>Tracking number</dt><dd id="featured-number"></dd></div>
-                <div><dt>Delivery</dt><dd id="featured-delivery"></dd></div>
+                <div><dt>Weight</dt><dd id="featured-weight"></dd></div>
+                <div><dt>Delivery date</dt><dd id="featured-delivery"></dd></div>
                 <div><dt>Last update</dt><dd id="featured-update"></dd></div>
               </dl>
               <a class="portal-button" id="featured-link" href="tracking.html">Track this shipment <span aria-hidden="true">↗</span></a>

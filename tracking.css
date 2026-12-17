@@ -346,9 +346,8 @@
 .route-latest > :last-child { font-size: .91rem; font-weight: 650; }
 
 .delivery-card { border-top: 4px solid #47947d; }
-.delivery-card h3 { margin-top: .42rem; }
+.delivery-card h3 { margin-top: 0; }
 .delivery-date { margin: .35rem 0 0; color: #294d44; font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 750; line-height: 1.2; }
-.delivery-window { margin: .35rem 0 0; color: var(--muted, #53606a); }
 
 .shipment-facts { margin: 1.15rem 0 0; }
 .shipment-facts div { display: grid; grid-template-columns: 1fr 1.3fr; gap: .5rem; padding: .6rem 0; border-top: 1px solid var(--line, #d6e0d9); }

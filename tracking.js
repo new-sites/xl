@@ -30,6 +30,12 @@ function clockLabel(mark) {
   return [mark?.time, mark?.zone].filter(Boolean).join(" ");
 }
 
+function weightLabel(value) {
+  const weight = String(value ?? "").trim();
+  if (!weight) return "Not provided";
+  return /\bkg\b/i.test(weight) ? weight : `${weight} kg`;
+}
+
 function report(message, state = "ready") {
   feedback.textContent = message;
   feedback.hidden = !message;
@@ -115,16 +121,15 @@ function renderShipment(shipment, displayStatus) {
   const scan = [shipment.updated?.date, clockLabel(shipment.updated)].filter(Boolean).join(", ");
   const latest = [shipment.currentLocation, scan].filter(Boolean).join(" · ");
   setText("latest-scan", latest || "No update recorded yet");
-  setText("delivery-title", displayStatus.tone === "completed" ? "Delivered" : "Delivery estimate");
-  setText("delivery-date", shipment.eta?.date || "Awaiting update");
-  setText("delivery-window", clockLabel(shipment.eta));
+  setText("delivery-title", "Delivery estimate");
+  setText("delivery-date", shipment.eta?.date || "Not yet scheduled");
 
   const facts = [
-    ["Service", shipmentService],
+    ["Service", shipment.service || shipmentService],
     ["Origin", shipment.origin?.city],
     ["Destination", shipment.destination?.city],
-    ["Freight", [shipment.pieces, shipment.weight].filter(Boolean).join(" · ")],
-    ["Reference", shipment.reference],
+    ["Weight", weightLabel(shipment.weight)],
+    ["Receiver’s address", shipment.receiverAddress],
   ];
   document.getElementById("shipment-facts").replaceChildren(
     ...facts.filter(([, value]) => value).map(([label, value]) => {

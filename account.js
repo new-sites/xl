@@ -40,6 +40,12 @@ function eventLabel(event) {
   return event ? [event.date, event.time, event.zone].filter(Boolean).join(" ") : "";
 }
 
+function weightLabel(value) {
+  const weight = String(value ?? "").trim();
+  if (!weight) return "Not provided";
+  return /\bkg\b/i.test(weight) ? weight : `${weight} kg`;
+}
+
 function selectTab(selected, moveFocus = false) {
   for (const tab of tabs) {
     const active = tab === selected;
@@ -71,10 +77,11 @@ tabs.forEach((tab) => {
 function renderFeatured(shipment) {
   if (!shipment) return;
 
-  document.getElementById("featured-service").textContent = shipmentService;
+  document.getElementById("featured-service").textContent = shipment.service || shipmentService;
   document.getElementById("featured-route").textContent = routeLabel(shipment);
   updateStatusLabel(document.getElementById("featured-status"), shipment);
   document.getElementById("featured-number").textContent = shipment.number;
+  document.getElementById("featured-weight").textContent = weightLabel(shipment.weight);
   document.getElementById("featured-delivery").textContent = eventLabel(shipment.eta) || "Not yet scheduled";
   document.getElementById("featured-update").textContent = eventLabel(shipment.updated) || "No update yet";
   const link = document.getElementById("featured-link");
@@ -177,6 +184,9 @@ function renderAccount(account) {
   reference.textContent = account.accountId || "";
   reference.hidden = !account.accountId;
   document.getElementById("account-identity").hidden = !account.company && !account.accountId;
+  const address = document.getElementById("account-address");
+  address.textContent = account.receiverAddress || "";
+  address.hidden = !account.receiverAddress;
   document.getElementById("metric-total").textContent = shipments.length;
   const groups = shipments.map(statusGroup);
   document.getElementById("metric-live").textContent = groups.filter((group) => group === "live").length;

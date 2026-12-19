@@ -46,6 +46,23 @@ function weightLabel(value) {
   return /\bkg\b/i.test(weight) ? weight : `${weight} kg`;
 }
 
+function renderAccountDetails(details) {
+  const container = document.getElementById("account-details");
+  container.replaceChildren();
+  for (const label of ["Date of Deposit", "Storage Monthly Fee", "Last Payment Made", "Amount Outstanding", "Next of kin"]) {
+    const value = String(details?.[label] ?? "").trim();
+    if (!value) continue;
+    const item = document.createElement("div");
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = value;
+    item.append(term, description);
+    container.append(item);
+  }
+  container.hidden = container.childElementCount === 0;
+}
+
 function selectTab(selected, moveFocus = false) {
   for (const tab of tabs) {
     const active = tab === selected;
@@ -187,6 +204,7 @@ function renderAccount(account) {
   const address = document.getElementById("account-address");
   address.textContent = account.receiverAddress || "";
   address.hidden = !account.receiverAddress;
+  renderAccountDetails(account.accountDetails);
   document.getElementById("metric-total").textContent = shipments.length;
   const groups = shipments.map(statusGroup);
   document.getElementById("metric-live").textContent = groups.filter((group) => group === "live").length;

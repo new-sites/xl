@@ -214,14 +214,23 @@
 .account-address { margin: .3rem 0 0; color: #dce9f7; font-size: .9rem; overflow-wrap: anywhere; }
 .account-details {
   display: grid;
-  flex: 1 1 19rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: .65rem 1rem;
+  flex: 1 1 27rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
   margin: 0;
   color: #dce9f7;
 }
-.account-details dt { font-size: .75rem; font-weight: 700; }
-.account-details dd { margin: .15rem 0 0; font-size: .9rem; overflow-wrap: anywhere; }
+.account-details :is(dt, dd) { font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; }
+.account-details dt { font-weight: 700; }
+.account-details dd { margin: .15rem 0 0; font-weight: 400; }
+
+@media (max-width: 43rem) {
+  .account-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 25rem) {
+  .account-details { grid-template-columns: 1fr; }
+}
 
 .portal-banner-link {
   min-height: 2.45rem;

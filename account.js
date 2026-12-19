@@ -49,13 +49,13 @@ function weightLabel(value) {
 function renderAccountDetails(details) {
   const container = document.getElementById("account-details");
   container.replaceChildren();
-  for (const label of ["Date of Deposit", "Storage Monthly Fee", "Last Payment Made", "Amount Outstanding", "Next of kin"]) {
+  for (const label of ["Date of Deposit", "Storage Monthly Fee", "Amount Outstanding", "Next of kin", "Last Payment Made"]) {
     const value = String(details?.[label] ?? "").trim();
     if (!value) continue;
     const item = document.createElement("div");
     const term = document.createElement("dt");
     const description = document.createElement("dd");
-    term.textContent = label;
+    term.textContent = label === "Next of kin" ? "Next of Kin" : label;
     description.textContent = value;
     item.append(term, description);
     container.append(item);

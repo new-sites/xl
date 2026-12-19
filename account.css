@@ -196,11 +196,12 @@
 .account-layout { padding-block: clamp(2rem, 5vw, 4.5rem); }
 
 .account-banner {
+  --banner-gap: clamp(1.25rem, 2.2vw, 2.25rem);
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: var(--banner-gap);
   padding: clamp(1.4rem, 4.5vw, 3.45rem);
 }
 
@@ -216,13 +217,43 @@
   display: grid;
   flex: 1 1 27rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem 1.5rem;
+  gap: 1rem var(--banner-gap);
   margin: 0;
   color: #dce9f7;
 }
 .account-details :is(dt, dd) { font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; }
 .account-details dt { font-weight: 700; }
 .account-details dd { margin: .15rem 0 0; font-weight: 400; }
+
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 70rem) {
+    .account-banner:has(.account-details:not([hidden])) {
+      display: grid;
+      grid-template-columns: minmax(0, max-content) repeat(3, minmax(0, max-content)) minmax(0, max-content);
+      justify-content: space-between;
+      align-items: center;
+      column-gap: var(--banner-gap);
+    }
+    .account-banner:has(.account-details:not([hidden])) > div:first-child {
+      grid-column: 1;
+      grid-row: 1;
+      max-inline-size: 20rem;
+      min-inline-size: 0;
+    }
+    .account-banner .account-details {
+      grid-column: 2 / 5;
+      grid-row: 1;
+      grid-template-columns: subgrid;
+      column-gap: normal;
+      min-inline-size: 0;
+    }
+    .account-details > div { max-inline-size: 13rem; min-inline-size: 0; }
+    .account-banner:has(.account-details:not([hidden])) > .portal-banner-link {
+      grid-column: 5;
+      grid-row: 1;
+    }
+  }
+}
 
 @media (max-width: 43rem) {
   .account-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }

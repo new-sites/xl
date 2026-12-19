@@ -219,7 +219,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem var(--banner-gap);
   margin: 0;
-  color: #dce9f7;
+  color: #fff;
 }
 .account-details :is(dt, dd) { font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; }
 .account-details dt { font-weight: 700; }
